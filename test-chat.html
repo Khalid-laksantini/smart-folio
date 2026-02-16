@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Chat - Khalid's Portfolio</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #0B1426;
+      color: #fff;
+    }
+    h1 {
+      color: #00F0FF;
+      text-align: center;
+    }
+    #chat-container {
+      background: #050B14;
+      border: 1px solid #00F0FF;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    .message {
+      margin: 10px 0;
+      padding: 10px 15px;
+      border-radius: 8px;
+      word-wrap: break-word;
+    }
+    .user {
+      background: #00F0FF;
+      color: #050B14;
+      margin-left: 50px;
+      text-align: right;
+    }
+    .bot {
+      background: #1a2332;
+      color: #fff;
+      margin-right: 50px;
+      border-left: 3px solid #00F0FF;
+    }
+    .typing {
+      background: #1a2332;
+      padding: 10px 15px;
+      border-radius: 8px;
+      margin-right: 50px;
+      font-style: italic;
+      color: #00F0FF;
+    }
+    #input-container {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    #message-input {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #00F0FF;
+      border-radius: 8px;
+      background: #050B14;
+      color: #fff;
+      font-size: 14px;
+    }
+    #send-button {
+      padding: 12px 24px;
+      background: #00F0FF;
+      color: #050B14;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    #send-button:hover {
+      background: #00d4e0;
+    }
+    #send-button:disabled {
+      background: #666;
+      cursor: not-allowed;
+    }
+    .error {
+      background: #ff4444;
+      color: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+    .info {
+      background: #444;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🤖 Test Khalid's AI Chat</h1>
+  
+  <div class="info">
+    <strong>Webhook URL:</strong> https://n8n-o3im.onrender.com/webhook-test/chat-khalid<br>
+    <strong>Session ID:</strong> <span id="session-id"></span>
+  </div>
+
+  <div id="chat-container"></div>
+  
+  <div id="input-container">
+    <input 
+      type="text" 
+      id="message-input" 
+      placeholder="Type your message here..."
+      onkeypress="if(event.key==='Enter') sendMessage()"
+    />
+    <button id="send-button" onclick="sendMessage()">Send</button>
+  </div>
+
+  <script>
+    // Generate session ID
+    let sessionId = sessionStorage.getItem('test-session-id');
+    if (!sessionId) {
+      sessionId = 'test-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+      sessionStorage.setItem('test-session-id', sessionId);
+    }
+    document.getElementById('session-id').textContent = sessionId;
+
+    const chatContainer = document.getElementById('chat-container');
+    const messageInput = document.getElementById('message-input');
+    const sendButton = document.getElementById('send-button');
+
+    // Add welcome message
+    addMessage('bot', "Hi! I'm Khalid's AI assistant. Ask me about his data engineering skills, AI projects, or experience! 😊");
+
+    function addMessage(type, text) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${type}`;
+      messageDiv.textContent = text;
+      chatContainer.appendChild(messageDiv);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function showTyping() {
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'typing';
+      typingDiv.id = 'typing-indicator';
+      typingDiv.textContent = 'Khalid\'s AI is thinking...';
+      chatContainer.appendChild(typingDiv);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function removeTyping() {
+      const typingDiv = document.getElementById('typing-indicator');
+      if (typingDiv) {
+        typingDiv.remove();
+      }
+    }
+
+    async function sendMessage() {
+      const message = messageInput.value.trim();
+      if (!message) return;
+
+      // Disable input
+      messageInput.disabled = true;
+      sendButton.disabled = true;
+
+      // Add user message
+      addMessage('user', message);
+      messageInput.value = '';
+
+      // Show typing indicator
+      showTyping();
+
+      try {
+        const response = await fetch('https://n8n-o3im.onrender.com/webhook-test/chat-khalid', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            message: message,
+            sessionId: sessionId,
+            userName: localStorage.getItem('user-name') || null
+          })
+        });
+
+        removeTyping();
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.json();
+        console.log('Response:', data);
+
+        // Handle array response from n8n
+        const result = Array.isArray(data) ? data[0] : data;
+
+        // Store user name if detected
+        if (result.userName) {
+          localStorage.setItem('user-name', result.userName);
+        }
+
+        // Add bot response
+        addMessage('bot', result.response || 'I received your message but had trouble generating a response.');
+
+      } catch (error) {
+        removeTyping();
+        console.error('Error:', error);
+        
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'error';
+        errorDiv.textContent = `❌ Error: ${error.message}. Make sure your n8n workflow is activated!`;
+        chatContainer.appendChild(errorDiv);
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+      } finally {
+        // Re-enable input
+        messageInput.disabled = false;
+        sendButton.disabled = false;
+        messageInput.focus();
+      }
+    }
+  </script>
+</body>
+</html>

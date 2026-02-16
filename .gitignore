@@ -1,0 +1,4 @@
+.yarn
+.history
+.vscode
+node_modules
