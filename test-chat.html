@@ -103,7 +103,7 @@
   <h1>🤖 Test Khalid's AI Chat</h1>
   
   <div class="info">
-    <strong>Webhook URL:</strong> https://n8n-o3im.onrender.com/webhook-test/chat-khalid<br>
+    <strong>Webhook URL:</strong> //<your chat assistant url><br>
     <strong>Session ID:</strong> <span id="session-id"></span>
   </div>
 
@@ -175,7 +175,7 @@
       showTyping();
 
       try {
-        const response = await fetch('https://n8n-o3im.onrender.com/webhook-test/chat-khalid', {
+        const response = await fetch('your chat assistant url', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

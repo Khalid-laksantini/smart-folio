@@ -385,7 +385,7 @@ function AskMeSection() {
     setIsTyping(true);
     
     try {
-      const response = await fetch('<you chat assistant url>d', {
+      const response = await fetch('https://n8n-o3im.onrender.com/webhook-test/chat-khalid', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
