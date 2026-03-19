@@ -12,12 +12,17 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  // ... existing code ...
   server: {
-    host: true, // Listen on all addresses
-    allowedHosts: [
-      'localhost',
-      '.ngrok-free.dev', // Allow all ngrok free domains
-      'galleried-kevin-uninvigoratively.ngrok-free.dev'
-    ]
+    host: true,
+    allowedHosts: 'all',
+    proxy: {
+      '/api/chat': {
+        target: 'https://n8n-o3im.onrender.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/chat/, '/webhook/chat-khalid'),
+      },
+    },
   }
+// ... existing code ...
 });
