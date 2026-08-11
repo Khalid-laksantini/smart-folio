@@ -291,8 +291,11 @@ function Navigation() {
 
 function HeroSection() {
   return (
-    <section className="relative min-h-screen mesh-bg pt-24 pb-16 px-6 flex items-center">
-      <div className="max-w-6xl mx-auto w-full grid lg:grid-cols-2 gap-12 items-center">
+    <section className="relative min-h-screen mesh-bg pt-24 pb-16 px-6 flex items-center overflow-hidden">
+      <div className="gradient-mesh" />
+      <div className="absolute inset-0 dots-bg pointer-events-none opacity-60" />
+      <div className="absolute inset-0 noise-bg pointer-events-none" />
+      <div className="max-w-6xl mx-auto w-full grid lg:grid-cols-2 gap-12 items-center relative z-10">
         <div className="space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium">
             <Sparkles className="w-4 h-4" />
@@ -332,8 +335,10 @@ function HeroSection() {
 
 function AboutSection() {
   return (
-    <section id="about" className="py-24 px-6 bg-white">
-      <div className="max-w-6xl mx-auto">
+    <section id="about" className="py-24 px-6 bg-white relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-72 h-72 bg-gradient-to-br from-primary/10 to-accent/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
+      <div className="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-br from-emerald-400/10 to-primary/10 rounded-full blur-3xl translate-y-1/3 -translate-x-1/3" />
+      <div className="max-w-6xl mx-auto relative">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="relative">
             <div className="aspect-square max-w-sm mx-auto rounded-3xl overflow-hidden shadow-2xl shadow-primary/10 bg-gradient-to-br from-slate-100 to-slate-200">
@@ -380,8 +385,10 @@ function AboutSection() {
 
 function ExperienceSection() {
   return (
-    <section id="experience" className="py-24 px-6 bg-slate-50">
-      <div className="max-w-4xl mx-auto">
+    <section id="experience" className="py-24 px-6 bg-slate-50 relative overflow-hidden">
+      <div className="absolute inset-0 grid-bg pointer-events-none opacity-40" />
+      <div className="absolute top-1/3 right-0 w-96 h-96 bg-gradient-to-br from-accent/10 to-primary/10 rounded-full blur-3xl translate-x-1/2" />
+      <div className="max-w-4xl mx-auto relative">
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 text-primary font-medium text-sm mb-3">
             <Briefcase className="w-4 h-4" /> EXPERIENCE
@@ -418,8 +425,11 @@ function ExperienceSection() {
 
 function ProjectsSection() {
   return (
-    <section id="projects" className="py-24 px-6 bg-white">
-      <div className="max-w-6xl mx-auto">
+    <section id="projects" className="py-24 px-6 bg-white relative overflow-hidden">
+      <div className="absolute top-20 left-0 w-64 h-64 bg-gradient-to-br from-amber-400/10 to-primary/10 rounded-full blur-3xl -translate-x-1/2" />
+      <div className="absolute bottom-20 right-0 w-72 h-72 bg-gradient-to-br from-accent/10 to-emerald-400/10 rounded-full blur-3xl translate-x-1/2" />
+      <div className="absolute inset-0 dots-bg pointer-events-none opacity-30" />
+      <div className="max-w-6xl mx-auto relative">
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 text-primary font-medium text-sm mb-3">
             <Code2 className="w-4 h-4" /> PROJECTS
@@ -452,8 +462,11 @@ function ProjectsSection() {
 
 function SkillsSection() {
   return (
-    <section className="py-24 px-6 bg-slate-50">
-      <div className="max-w-5xl mx-auto">
+    <section className="py-24 px-6 bg-slate-50 relative overflow-hidden">
+      <div className="absolute inset-0 grid-bg pointer-events-none opacity-30" />
+      <div className="absolute -top-10 left-1/4 w-64 h-64 bg-gradient-to-br from-primary/10 to-accent/10 rounded-full blur-3xl" />
+      <div className="absolute -bottom-10 right-1/4 w-56 h-56 bg-gradient-to-br from-emerald-400/10 to-amber-400/10 rounded-full blur-3xl" />
+      <div className="max-w-5xl mx-auto relative">
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 text-primary font-medium text-sm mb-3">
             <Layers className="w-4 h-4" /> SKILLS
@@ -475,8 +488,10 @@ function SkillsSection() {
 
 function BlogSection() {
   return (
-    <section id="blog" className="py-24 px-6 bg-white">
-      <div className="max-w-6xl mx-auto">
+    <section id="blog" className="py-24 px-6 bg-white relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-accent/10 to-primary/10 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2" />
+      <div className="absolute bottom-0 left-0 w-64 h-64 bg-gradient-to-br from-primary/10 to-amber-400/10 rounded-full blur-3xl -translate-x-1/3 translate-y-1/3" />
+      <div className="max-w-6xl mx-auto relative">
         <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-4 mb-12">
           <div>
             <div className="inline-flex items-center gap-2 text-primary font-medium text-sm mb-3">
@@ -529,8 +544,10 @@ function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 px-6 mesh-bg">
-      <div className="max-w-4xl mx-auto">
+    <section id="contact" className="py-24 px-6 mesh-bg relative overflow-hidden">
+      <div className="gradient-mesh" />
+      <div className="absolute inset-0 dots-bg pointer-events-none opacity-40" />
+      <div className="max-w-4xl mx-auto relative">
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 text-primary font-medium text-sm mb-3">
             <Mail className="w-4 h-4" /> CONTACT
