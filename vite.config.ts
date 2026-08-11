@@ -15,12 +15,12 @@ export default defineConfig({
   // ... existing code ...
   server: {
     host: true,
-    allowedHosts: 'all',
+    allowedHosts: true,
     proxy: {
       '/api/chat': {
-        target: 'https://n8n-o3im.onrender.com',
+        target: 'https://khalidlaksantini.app.n8n.cloud',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api\/chat/, '/webhook/chat-khalid'),
+        rewrite: () => '/webhook/smart-folio',
       },
     },
   }

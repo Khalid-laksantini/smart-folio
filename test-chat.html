@@ -103,8 +103,8 @@
   <h1>🤖 Test Khalid's AI Chat</h1>
   
   <div class="info">
-    <strong>Webhook URL:</strong> //<your chat assistant url><br>
-    <strong>Session ID:</strong> <span id="session-id"></span>
+    <strong>Webhook URL:</strong> https://khalidlaksantini.app.n8n.cloud/webhook-test/smart-folio<br>
+    <em>Use webhook/smart-folio once the workflow is published.</em>
   </div>
 
   <div id="chat-container"></div>
@@ -120,13 +120,7 @@
   </div>
 
   <script>
-    // Generate session ID
-    let sessionId = sessionStorage.getItem('test-session-id');
-    if (!sessionId) {
-      sessionId = 'test-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
-      sessionStorage.setItem('test-session-id', sessionId);
-    }
-    document.getElementById('session-id').textContent = sessionId;
+    const CHAT_WEBHOOK = 'https://khalidlaksantini.app.n8n.cloud/webhook-test/smart-folio';
 
     const chatContainer = document.getElementById('chat-container');
     const messageInput = document.getElementById('message-input');
@@ -175,16 +169,12 @@
       showTyping();
 
       try {
-        const response = await fetch('your chat assistant url', {
+        const response = await fetch(CHAT_WEBHOOK, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({
-            message: message,
-            sessionId: sessionId,
-            userName: localStorage.getItem('user-name') || null
-          })
+          body: JSON.stringify({ query: message }),
         });
 
         removeTyping();
@@ -196,16 +186,9 @@
         const data = await response.json();
         console.log('Response:', data);
 
-        // Handle array response from n8n
         const result = Array.isArray(data) ? data[0] : data;
 
-        // Store user name if detected
-        if (result.userName) {
-          localStorage.setItem('user-name', result.userName);
-        }
-
-        // Add bot response
-        addMessage('bot', result.response || 'I received your message but had trouble generating a response.');
+        addMessage('bot', result.answer || 'I received your message but had trouble generating a response.');
 
       } catch (error) {
         removeTyping();
