@@ -20,7 +20,7 @@ export default defineConfig({
       '/api/chat': {
         target: 'https://khalidlaksantini.app.n8n.cloud',
         changeOrigin: true,
-        rewrite: () => '/webhook/smart-folio',
+        rewrite: () => '/webhook-test/smart-folio',
       },
     },
   }

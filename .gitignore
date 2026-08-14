@@ -1,5 +1,5 @@
 .yarn
 .history
 .vscode
-.dist/
+dist/
 node_modules

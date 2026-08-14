@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,25 +6,25 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 258 90% 66%;
-    --accent-foreground: 0 0% 100%;
+    --background: 0 0% 4%;
+    --foreground: 40 20% 96%;
+    --card: 0 0% 7%;
+    --card-foreground: 40 20% 96%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 40 20% 96%;
+    --primary: 35 45% 58%;
+    --primary-foreground: 0 0% 5%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 40 20% 96%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 40 5% 60%;
+    --accent: 35 45% 58%;
+    --accent-foreground: 0 0% 5%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 217 91% 60%;
+    --border: 0 0% 100%;
+    --input: 0 0% 15%;
+    --ring: 35 45% 58%;
     --radius: 0.75rem;
     --success: 160 84% 39%;
     --warning: 38 92% 50%;
@@ -33,7 +33,7 @@
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-white/10;
   }
 
   html {
@@ -46,7 +46,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Playfair Display', serif;
   }
 
   .font-mono {
@@ -57,62 +57,44 @@
 @layer utilities {
   .text-gradient {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(258 90% 66%) 100%);
+    background-image: linear-gradient(135deg, hsl(38 55% 68%) 0%, hsl(35 45% 52%) 100%);
   }
 
   .glass-panel {
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(226, 232, 240, 0.8);
+    background: rgba(10, 10, 10, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   .chat-bubble {
     border-radius: 20px 20px 20px 4px;
   }
 
-  .gradient-border {
-    position: relative;
-    border-radius: var(--radius);
-  }
-
-  .gradient-border::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: inherit;
-    background: linear-gradient(135deg, hsl(217 91% 60% / 0.4), hsl(258 90% 66% / 0.4));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-  }
-
   .mesh-bg {
     background:
-      radial-gradient(at 0% 0%, hsl(217 91% 60% / 0.15) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, hsl(258 90% 66% / 0.12) 0px, transparent 50%),
-      radial-gradient(at 100% 100%, hsl(160 84% 39% / 0.1) 0px, transparent 50%),
-      radial-gradient(at 0% 100%, hsl(38 92% 50% / 0.1) 0px, transparent 50%),
-      hsl(0 0% 100%);
+      radial-gradient(at 0% 0%, hsl(35 45% 58% / 0.09) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsl(217 60% 55% / 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsl(35 45% 58% / 0.07) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsl(30 40% 45% / 0.06) 0px, transparent 50%),
+      hsl(0 0% 4%);
   }
 
   .grid-bg {
     background-image:
-      linear-gradient(to right, hsl(214 32% 91% / 0.5) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(214 32% 91% / 0.5) 1px, transparent 1px);
+      linear-gradient(to right, hsl(0 0% 100% / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(0 0% 100% / 0.04) 1px, transparent 1px);
     background-size: 48px 48px;
   }
 
   .dots-bg {
-    background-image: radial-gradient(circle, hsl(214 32% 80% / 0.6) 1px, transparent 1px);
+    background-image: radial-gradient(circle, hsl(0 0% 100% / 0.12) 1px, transparent 1px);
     background-size: 32px 32px;
   }
 
   .noise-bg {
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-    opacity: 0.03;
+    opacity: 0.05;
   }
 
   .gradient-mesh {
@@ -127,8 +109,8 @@
     content: '';
     position: absolute;
     border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.4;
+    filter: blur(90px);
+    opacity: 0.35;
     animation: blob-float 12s ease-in-out infinite;
   }
 
@@ -137,7 +119,7 @@
     height: 400px;
     top: -120px;
     right: -80px;
-    background: linear-gradient(135deg, hsl(217 91% 60% / 0.3), hsl(258 90% 66% / 0.25));
+    background: linear-gradient(135deg, hsl(35 45% 58% / 0.3), hsl(30 40% 45% / 0.22));
   }
 
   .gradient-mesh::after {
@@ -145,30 +127,74 @@
     height: 350px;
     bottom: -100px;
     left: -80px;
-    background: linear-gradient(135deg, hsl(160 84% 39% / 0.2), hsl(38 92% 50% / 0.18));
+    background: linear-gradient(135deg, hsl(217 60% 50% / 0.16), hsl(35 45% 58% / 0.14));
     animation-delay: -4s;
   }
 
   @keyframes blob-float {
-    0%, 100% {
-      transform: translate(0, 0) scale(1);
-    }
-    33% {
-      transform: translate(30px, -30px) scale(1.05);
-    }
-    66% {
-      transform: translate(-20px, 20px) scale(0.95);
-    }
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -30px) scale(1.05); }
+    66% { transform: translate(-20px, 20px) scale(0.95); }
   }
 
-  @keyframes drift {
-    0% { transform: translate(0, 0); }
-    50% { transform: translate(20px, 20px); }
-    100% { transform: translate(0, 0); }
+  @keyframes hero-zoom {
+    from { transform: scale(1.15); }
+    to { transform: scale(1); }
   }
 
-  .animate-drift {
-    animation: drift 8s ease-in-out infinite;
+  .hero-zoom {
+    animation: hero-zoom 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .card-lift {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+  }
+
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px -8px hsl(35 45% 58% / 0.12), 0 4px 12px -4px hsl(0 0% 0% / 0.4);
+  }
+
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 1px;
+    background: hsl(35 45% 58%);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(160 84% 39% / 0.5); }
+    50% { box-shadow: 0 0 0 5px hsl(160 84% 39% / 0); }
+  }
+
+  .pulse-dot {
+    animation: pulse-dot 2s ease-in-out infinite;
   }
 }
 
@@ -177,16 +203,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: hsl(210 40% 96%);
+  background: hsl(0 0% 6%);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(215 16% 70%);
+  background: hsl(0 0% 20%);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(215 16% 50%);
+  background: hsl(35 30% 35%);
 }
 
 @keyframes float {
